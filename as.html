@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Guest Wi-Fi Registration</title>
+
+<style>
+/* ===============================
+   BASE STYLES
+   =============================== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f4f7;
+}
+
+/* ===============================
+   MAIN CONTAINER
+   =============================== */
+.container {
+  width: 500px;
+  margin: 60px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 0 18px rgba(0,0,0,0.18);
+}
+
+/* ===============================
+   HEADER
+   =============================== */
+h3 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+/* ===============================
+   VISITOR TYPE (FIXED)
+   =============================== */
+.visitor-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+.visitor-label {
+  font-weight: bold;
+  min-width: 95px;
+}
+
+.visitor-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* Radio size fix */
+.visitor-option input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+/* ===============================
+   FORM ELEMENTS
+   =============================== */
+input,
+select,
+button {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  margin-top: 14px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/* Dropdown fix */
+select {
+  line-height: normal;
+}
+
+/* ===============================
+   DATE & TIME
+   =============================== */
+.datetime {
+  font-size: 14px;
+  color: #555;
+  margin-top: 14px;
+}
+
+/* ===============================
+   TERMS & CHECKBOX FIX
+   =============================== */
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.terms input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+/* ===============================
+   SUBMIT BUTTON
+   =============================== */
+button {
+  margin-top: 22px;
+  background: #007bff;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* ===============================
+   OUTPUT MESSAGE
+   =============================== */
+.output {
+  display: none;
+  text-align: center;
+  color: green;
+  margin-top: 25px;
+  font-size: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <h3>Guest Wi-Fi Registration</h3>
+
+  <!-- VISITOR TYPE -->
+  <div class="visitor-row">
+    <span class="visitor-label">Visitor Type:</span>
+
+    <label class="visitor-option">
+      <input type="radio" name="visitorType" required>
+      <span>Student</span>
+    </label>
+
+    <label class="visitor-option">
+      <input type="radio" name="visitorType" required>
+      <span>Company</span>
+    </label>
+
+    <label class="visitor-option">
+      <input type="radio" name="visitorType" required>
+      <span>Institute</span>
+    </label>
+  </div>
+
+  <!-- FORM -->
+  <form id="wifiForm">
+
+    <input type="text" placeholder="Full Name" required>
+
+    <input type="tel" placeholder="Mobile Number" required>
+
+    <input type="email" placeholder="Email Address" required>
+
+    <select required>
+      <option value="">Section to Visit</option>
+      <option>Account</option>
+      <option>DBT Cell</option>
+      <option>IT Section</option>
+      <option>Director</option>
+      <option>TN Officer</option>
+      <option>AP Officer</option>
+      <option>KN Officer</option>
+    </select>
+
+    <div class="datetime">
+      Date & Time: <span id="datetime"></span>
+    </div>
+
+    <div class="terms">
+      <input type="checkbox" required>
+      <span>I agree to the Wi-Fi usage policy</span>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <!-- OUTPUT MESSAGE -->
+  <div class="output" id="outputMsg">
+    ✅ Thank you!<br>
+    Your details have been recorded.<br>
+    Wi-Fi access will be enabled shortly.
+  </div>
+
+</div>
+
+<script>
+/* Auto Date & Time */
+document.getElementById("datetime").innerText =
+  new Date().toLocaleString();
+
+/* Form submission */
+document.getElementById("wifiForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  this.style.display = "none";
+  document.getElementById("outputMsg").style.display = "block";
+});
+</script>
+
+</body>
+</html>
